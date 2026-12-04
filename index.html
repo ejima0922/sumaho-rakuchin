@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>スマートフォンの楽ちんな使い方</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fff9ef;
+        --surface: #ffffff;
+        --text: #38322a;
+        --dim: #6f6656;
+        --border: #f0dfc8;
+        --accent: #e07b39;
+        --accent-dark: #b85c1e;
+        --accent-soft: #fdeeda;
+        --radius: 16px;
+        --error: #c0392b;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        font-size: 18px;
+      }
+      button, input { font-family: inherit; }
+      button, input { min-height: 3rem; }
+
+      .wrap {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 38rem;
+        padding: 0 1.25rem 4rem;
+      }
+
+      /* Voice narration */
+      .voice-btn {
+        margin-top: 2rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        border: 2px solid var(--accent);
+        border-radius: 9999px;
+        background: var(--surface);
+        padding: 0.8rem 1.6rem;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: var(--accent-dark);
+        cursor: pointer;
+      }
+      .voice-btn .dot {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 9999px;
+        background: var(--accent);
+      }
+      .voice-btn.playing .dot { animation: pulse 1.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.8); }
+      }
+
+      /* Hero */
+      .hero { padding: 3.5rem 0 2.5rem; }
+      .hero-rule {
+        height: 4px;
+        width: 3.5rem;
+        border-radius: 9999px;
+        background: var(--accent);
+      }
+      h1 {
+        margin: 1.5rem 0 0;
+        font-size: 34px;
+        line-height: 1.45;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+      }
+      @media (min-width: 640px) {
+        h1 { font-size: 42px; }
+      }
+      .catch {
+        margin: 2rem 0 0;
+        font-size: 24px;
+        line-height: 1.6;
+        font-weight: 700;
+        color: var(--accent-dark);
+      }
+      .lead {
+        margin: 1.5rem 0 0;
+        font-size: 19px;
+        line-height: 1.9;
+      }
+
+      /* Sections */
+      section.block { margin-top: 3.5rem; }
+      h2 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1.5;
+      }
+      .body-text {
+        margin: 1rem 0 0;
+        font-size: 19px;
+        line-height: 1.9;
+      }
+
+      /* Steps */
+      .steps {
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .step {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.25rem;
+      }
+      .step-num {
+        flex: none;
+        width: 2.6rem;
+        height: 2.6rem;
+        border-radius: 9999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 1.25rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .step p {
+        margin: 0.35rem 0 0;
+        font-size: 19px;
+        line-height: 1.8;
+      }
+
+      /* Killer phrase */
+      .phrase {
+        margin-top: 3.5rem;
+        border: 2px solid var(--accent);
+        border-radius: var(--radius);
+        background: var(--accent-soft);
+        padding: 1.75rem 1.5rem;
+      }
+      .phrase p {
+        margin: 0;
+        font-size: 21px;
+        line-height: 1.9;
+        font-weight: 700;
+      }
+      .phrase p + p {
+        margin-top: 1rem;
+        font-size: 24px;
+        color: var(--accent-dark);
+      }
+
+      /* Form */
+      .form-intro {
+        margin: 0.75rem 0 0;
+        font-size: 18px;
+        line-height: 1.8;
+        color: var(--dim);
+      }
+      .field { margin-top: 1.75rem; }
+      label.field-label {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .req {
+        margin-left: 0.5rem;
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--accent-dark);
+      }
+      .text-input {
+        margin-top: 0.6rem;
+        width: 100%;
+        border-radius: var(--radius);
+        border: 2px solid var(--border);
+        background: var(--surface);
+        padding: 0.9rem 1rem;
+        font-size: 19px;
+        color: var(--text);
+        outline: none;
+      }
+      .text-input::placeholder { color: var(--dim); }
+      .text-input:focus { border-color: var(--accent); }
+      .error {
+        margin: 0.5rem 0 0;
+        font-size: 16px;
+        color: var(--error);
+      }
+      .submit-btn {
+        margin-top: 2.5rem;
+        width: 100%;
+        border: 0;
+        border-radius: var(--radius);
+        background: var(--accent);
+        padding: 1.1rem 1.25rem;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #fff;
+        cursor: pointer;
+      }
+      .submit-btn:disabled { opacity: 0.6; }
+      .privacy {
+        margin: 1.5rem 0 0;
+        font-size: 16px;
+        line-height: 1.7;
+        color: var(--dim);
+      }
+
+      /* Completion */
+      .done {
+        border: 2px solid var(--accent);
+        border-radius: var(--radius);
+        background: var(--surface);
+        padding: 2rem 1.25rem;
+        text-align: center;
+      }
+      .done .done-title {
+        margin: 0;
+        font-size: 1.4rem;
+        line-height: 1.7;
+        font-weight: 700;
+      }
+      .done .done-body {
+        margin: 1rem 0 0;
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--dim);
+      }
+      [hidden] { display: none !important; }
+
+      /* Footer */
+      footer {
+        margin-top: 5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 2rem;
+      }
+      footer p {
+        margin: 0;
+        font-size: 16px;
+        color: var(--dim);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-rule"></div>
+        <h1>スマートフォンの<br />楽ちんな使い方</h1>
+        <p class="catch">書いて提出する時代から、<br />しゃべって提出する時代へ</p>
+        <p class="lead">
+          役所や保険の申請書類。書くのが大変だった手続きを、声で進める方法があります。スマホが一つずつ尋ねてくれるので、聞かれたことに答えるだけで、書類ができていきます。
+        </p>
+        <button type="button" class="voice-btn" id="voice-btn" aria-pressed="false">
+          <span class="dot" aria-hidden="true"></span><span id="voice-btn-label">声で聞く</span>
+        </button>
+        <audio id="narration" src="narration.mp3" preload="auto"></audio>
+      </section>
+
+      <!-- Trouble -->
+      <section class="block" aria-label="困りごと">
+        <h2>こんなことで、困っていませんか</h2>
+        <p class="body-text">
+          書類を前にすると、「どこに何を書けばいいのか、分からない」。窓口は混んでいるし、締め切りは近づいてくる。書くことが苦手でも、思っていることは、ちゃんとある。あとは、それを書類の形にするだけです。
+        </p>
+      </section>
+
+      <!-- How it goes -->
+      <section class="block" aria-label="進み方">
+        <h2>進み方は、こうです</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <p>スマホのボタンを押して、「提出したい」と声で言います。</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <p>スマホが、「この部分は、何て記入しましょうか」と、一つずつ尋ねてくれます。</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <p>聞かれたことに答えると、そのたびに書類が埋まっていきます。</p>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <p>書類が完成します。</p>
+          </li>
+          <li class="step">
+            <span class="step-num">5</span>
+            <p>最後に、ご本人にしか押せない承諾ボタンを、1回押します。</p>
+          </li>
+          <li class="step">
+            <span class="step-num">6</span>
+            <p>送信が完了します。</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Killer phrase -->
+      <section class="phrase" aria-label="メッセージ">
+        <p>疑う人生ばかりではなく、快適で、スムーズで、スマートに生きていく手段の快適さを、想像してみてください。</p>
+        <p>残りの人生を、快適に。</p>
+      </section>
+
+      <!-- Registration -->
+      <section class="block" aria-label="登録">
+        <div id="done-box" class="done" role="status" hidden>
+          <p class="done-title">受け付けました。ご案内はメールでお送りします。</p>
+          <p class="done-body">ご登録ありがとうございました。ご案内は、ご登録のメールアドレスへお送りします。</p>
+        </div>
+
+        <form id="reg-form" novalidate>
+          <h2>登録（無料）</h2>
+          <p class="form-intro">メールアドレスだけで登録できます。ご登録の方へ、ご案内をメールでお送りします。</p>
+
+          <div class="field">
+            <label class="field-label" for="email">メールアドレス<span class="req">必須</span></label>
+            <input
+              class="text-input"
+              id="email"
+              name="email"
+              type="email"
+              placeholder="メールアドレスを入力してください"
+              autocomplete="email"
+              inputmode="email"
+            />
+            <p class="error" id="email-error" role="alert" hidden></p>
+          </div>
+
+          <p class="error" id="form-error" role="alert" hidden></p>
+
+          <button type="submit" class="submit-btn" id="submit-btn">登録する（無料）</button>
+
+          <p class="privacy">お預かりした情報は、ご案内の送付以外の目的では使いません。</p>
+        </form>
+      </section>
+
+      <!-- Operator -->
+      <footer>
+        <p>運営：メタRCアプリナビゲーター</p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        // --- Voice narration: autoplay attempt, first-touch fallback, play/stop button ---
+        (function () {
+          var audio = document.getElementById("narration");
+          var btn = document.getElementById("voice-btn");
+          var label = document.getElementById("voice-btn-label");
+          if (!audio || !btn) return;
+          var started = false;
+
+          function setPlayingUI(playing) {
+            btn.classList.toggle("playing", playing);
+            btn.setAttribute("aria-pressed", playing ? "true" : "false");
+            label.textContent = playing ? "止める" : "声で聞く";
+          }
+          function tryPlay() {
+            var p = audio.play();
+            if (p && typeof p.catch === "function") {
+              p.then(function () { started = true; setPlayingUI(true); }).catch(function () {});
+            } else {
+              started = true; setPlayingUI(true);
+            }
+          }
+          // Try to play as soon as the page opens.
+          tryPlay();
+          // If autoplay is blocked, start on the first touch/click anywhere, once.
+          function onFirstTouch(event) {
+            if (event && event.target && btn.contains(event.target)) return;
+            if (!started) tryPlay();
+            window.removeEventListener("pointerdown", onFirstTouch);
+            window.removeEventListener("keydown", onFirstTouch);
+          }
+          window.addEventListener("pointerdown", onFirstTouch);
+          window.addEventListener("keydown", onFirstTouch);
+
+          btn.addEventListener("click", function () {
+            if (audio.paused) {
+              started = true;
+              tryPlay();
+            } else {
+              audio.pause();
+              setPlayingUI(false);
+            }
+          });
+          audio.addEventListener("ended", function () { setPlayingUI(false); });
+          audio.addEventListener("pause", function () { if (!audio.ended) setPlayingUI(false); });
+        })();
+
+        // --- Registration form (dummy endpoint: replace before launch) ---
+        var FORM_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSdP2hVzC74VsnPVzUFXn_5lNWqw5p-11K5ATMXGMuVtd704EQ/formResponse";
+        var ENTRY_EMAIL = "entry.171152401";
+
+        var form = document.getElementById("reg-form");
+        var emailInput = document.getElementById("email");
+        var emailError = document.getElementById("email-error");
+        var formError = document.getElementById("form-error");
+        var submitBtn = document.getElementById("submit-btn");
+        var doneBox = document.getElementById("done-box");
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var email = emailInput.value.trim();
+          if (!email) {
+            emailError.textContent = "メールアドレスを入力してください。";
+            emailError.hidden = false;
+            emailInput.focus();
+            return;
+          }
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            emailError.textContent = "メールアドレスの形式をご確認ください。";
+            emailError.hidden = false;
+            emailInput.focus();
+            return;
+          }
+          emailError.hidden = true;
+          formError.hidden = true;
+
+          var params = new URLSearchParams();
+          params.append(ENTRY_EMAIL, email);
+
+          submitBtn.disabled = true;
+          submitBtn.textContent = "送信しています…";
+
+          fetch(FORM_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: params.toString(),
+          })
+            .then(function () {
+              form.hidden = true;
+              doneBox.hidden = false;
+              doneBox.scrollIntoView({ block: "center" });
+            })
+            .catch(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "登録する（無料）";
+              formError.textContent =
+                "送信できませんでした。メールアドレスをご確認のうえ、もう一度お試しください。";
+              formError.hidden = false;
+            });
+        });
+      })();
+    </script>
+  </body>
+</html>
